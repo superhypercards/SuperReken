@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#b91c1c" />
   <!-- Aangepaste Content Security Policy zodat Firebase Auth & Google Sign-In werken op GitHub Pages -->
   <meta http-equiv="Content-Security-Policy" content="default-src * 'self' 'unsafe-inline' 'unsafe-eval' data: gap: https://*.firebaseio.com https://*.googleapis.com https://*.gstatic.com https://accounts.google.com; style-src * 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src * 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://*.firebaseio.com https://accounts.google.com;">
-  <title>🎄 SuperReken — Kerst Editie</title>
+  <title>🎄 SuperReken</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -570,9 +570,15 @@
   <div id="updateLogModal" style="display: grid; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10000; place-items: center; padding: 16px;">
     <div style="background: white; border-radius: 24px; padding: 36px; width: min(520px, 100%); text-align: left; box-shadow: 0 25px 50px rgba(0,0,0,0.25); position: relative;">
       <div style="font-size: 12px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;">Nieuwe Update!</div>
-      <h2 style="margin: 0 0 16px 0; font-size: 24px; color: var(--dark);">SuperReken Versie 3.0 (99Math 3D Avatars)</h2>
+      <h2 style="margin: 0 0 16px 0; font-size: 24px; color: var(--dark);">SuperReken Versie 3.1 🎄 Kerst Editie</h2>
       <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 24px; max-height: 220px; overflow-y: auto;">
         <ul style="margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; display: flex; flex-direction: column; gap: 8px;">
+          <li><strong>🎄 Kerst Editie</strong> Rood-groen thema, sneeuw, een knipperend lichtsnoer en een 3D-wereld vol sneeuwpoppen, cadeaus en versierde bomen.</li>
+          <li><strong>👥 Echte spelers, ook zonder account</strong> Gasten spelen samen in één gastenwereld en zien elkaar echt lopen, praten en emotes doen. Offline zie je spelers op hetzelfde apparaat.</li>
+          <li><strong>🎮 Zonder account spelen</strong> Speel de 3D Wereld nu als gast, zonder klascode of pincode.</li>
+          <li><strong>💾 Alles op je apparaat</strong> Level, munten, huisdieren en avatar worden automatisch bewaard op je eigen apparaat, ook als je gast bent.</li>
+          <li><strong>🎁 Kerstdorp met 3 nieuwe spellen</strong> Kerstboom versieren, Cadeautjes vangen en Sleeënrace tegen de Grinch.</li>
+          <li><strong>🎅 Dagelijks kerstcadeau</strong> Elke dag een bonus als je de wereld opent, plus confetti bij een level-up en een Kerstmuts en Rendiergewei in de M-Shop.</li>
           <li><strong>Betere UI look</strong> Er is gevraagd voor een betere, en leukere look</li>
           <li><strong>3D wereld, De grootste update</strong> Onze grootste update tot nu toe! Er is een 3d wereld toegevoegd.</li>
           <li><strong>Gr justin :).</strong> Mijn leuke website!</li>
@@ -648,7 +654,11 @@
           </button>
           <button type="button" class="menu-card-btn" id="chooseWorldBtn" style="grid-column: 1 / -1; background: linear-gradient(135deg, #fee2e2, #dcfce7); border-color: #991b1b;">
             <span class="menu-card-title">🌍 3D Wereld</span>
-            <p class="menu-card-desc">Verzamel eieren, laat huisdieren uitkomen, ga door portalen en versla monsters met sommen. Je voortgang wordt bewaard.</p>
+            <p class="menu-card-desc">Verzamel eieren, laat huisdieren uitkomen, ga door portalen en versla monsters met sommen. Ook zonder account te spelen! Je voortgang wordt bewaard op je apparaat.</p>
+          </button>
+          <button type="button" class="menu-card-btn" id="chooseWorldGuestBtn" style="grid-column: 1 / -1; background: linear-gradient(135deg, #dcfce7, #fef9c3); border-color: #15803d;">
+            <span class="menu-card-title">🎮 3D Wereld zonder account</span>
+            <p class="menu-card-desc">Direct spelen als gast. Alles wordt bewaard op dit apparaat.</p>
           </button>
         </div>
       </div>
@@ -1138,6 +1148,12 @@
     @keyframes xtw{0%,100%{opacity:1}50%{opacity:.35}}
     #xmasSnow{position:fixed;inset:0;width:100%;height:100%;z-index:9980;pointer-events:none}
     body{padding-top:44px !important}
+    .xstage{position:relative;height:290px;overflow:hidden;width:min(520px,100%);margin:6px auto;background:linear-gradient(#0c4a6e55,#ffffff22);border-radius:18px}
+    .xgift{position:absolute;top:-70px;width:23%;background:none;border:0;font-size:46px;line-height:1;cursor:pointer;animation:xfall linear forwards;color:#fff}
+    .xgift b{display:block;font-size:20px;background:#b91c1c;border-radius:10px;padding:2px 0;margin-top:2px}
+    @keyframes xfall{to{transform:translateY(370px)}}
+    .xconf{position:absolute;top:-30px;font-size:26px;z-index:9;pointer-events:none;animation:xconf 2.4s linear forwards}
+    @keyframes xconf{to{transform:translateY(110vh) rotate(540deg)}}
     h1{text-shadow:0 3px 12px rgba(0,0,0,.3)}
     .role-card-btn,.form-card{border:2px solid #fecaca}
     .btn-primary{background:linear-gradient(#ef4444,#b91c1c) !important;box-shadow:0 6px 0 #7f1d1d,0 12px 20px rgba(185,28,28,.3) !important}
@@ -2440,27 +2456,33 @@
       bomb: { n: 'Bommen ontmantelen', i: '💣', d: 'Typ het antwoord voordat de lont op is. Je hebt drie levens!' },
       groter: { n: 'Welke is groter?', i: '⚖️', d: 'Twee sommen: tik die met de grootste uitkomst. 45 seconden.' },
       rij: { n: 'Getallenrij', i: '🔢', d: 'Welk getal komt er als volgende? (De som-keuze telt hier niet.)' },
+      boom: { n: 'Kerstboom versieren', i: '🎄', d: 'Elk goed antwoord hangt een versiering in de boom. 12 stuks en de boom is af!' },
+      cadeau: { n: 'Cadeautjes vangen', i: '🎁', d: 'Tik het vallende cadeau met het goede antwoord. 45 seconden!' },
+      slee: { n: 'Sleeënrace', i: '🛷', d: 'Typ de antwoorden en race naar de finish, sneller dan de Grinch!' },
       vul: { n: 'Mysterie-som', i: '🕵️', d: 'Welk getal ontbreekt? Typ het antwoord.' }
     };
     const PORTALS = [
       { id: 'arena', name: 'Arena', icon: '⚔️', color: 0xa855f7, x: -13, z: -19, games: ['battle', 'sprint', 'bomb'] },
       { id: 'lucht', name: 'Luchtfeest', icon: '🎈', color: 0x22d3ee, x: 13, z: -19, games: ['race', 'duel', 'groter'] },
+      { id: 'kerst', name: 'Kerstdorp', icon: '🎄', color: 0xef4444, x: -25, z: -8, games: ['boom', 'cadeau', 'slee'] },
       { id: 'tuin', name: 'Puzzeltuin', icon: '🧩', color: 0x4ade80, x: 0, z: -27, games: ['practice', 'vul', 'rij'] }
     ];
     const OPS = [{ id: 'add', n: 'Optellen', i: '➕' }, { id: 'sub', n: 'Aftrekken', i: '➖' }, { id: 'mul', n: 'Tafels', i: '✖️' }, { id: 'div', n: 'Delen', i: '➗' }, { id: 'frac', n: 'Breuken', i: '🍕' }, { id: 'klok', n: 'Klok', i: '🕒' }, { id: 'geld', n: 'Geld', i: '💶' }, { id: 'meten', n: 'Meten', i: '📏' }, { id: 'woord', n: 'Woordsommen', i: '📖' }];
     const hex = n => '#' + n.toString(16).padStart(6, '0');
 
     /* ---------- Opslag van voortgang (Firestore + lokaal) ---------- */
-    const wKey = () => 'sr_world_' + (currentStudent.code + '_' + currentStudent.name).toLowerCase().replace(/[^a-z0-9_]/g, '-');
+    function wGuestId() { let i = ''; try { i = localStorage.getItem('sr_guest_id') || ''; if (!i) { i = Math.random().toString(36).slice(2, 10); localStorage.setItem('sr_guest_id', i); } } catch (e) { i = 'x' + Math.random().toString(36).slice(2, 8); } return i; }
+    const wKey = () => currentStudent.guest ? 'sr_world_gast_' + wGuestId() : 'sr_world_' + (currentStudent.code + '_' + currentStudent.name).toLowerCase().replace(/[^a-z0-9_]/g, '-');
     function wNewProfile() {
       return { xp: 0, level: 1, coins: 20, mb: 0, owned: [], emotes: [], pass: 0, claimed: [], eggs: [{ prog: 0, need: 15 }], pets: [], activePet: null, stats: {}, bestRace: 0, bestDuel: 0, bestSprint: 0, last: null, run: 0, battlesWon: 0, totalCorrect: 0, totalAnswered: 0, bestStreak: 0, prefs: { ops: ['add', 'sub'], lvl: 1 }, avatar: { hats: 'none', glasses: 'none', shirts: 'purple' }, updatedAt: 0 };
     }
     async function wLoadProfile() {
       const key = wKey(); let local = null, remote = null;
       try { local = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
-      try { const s = await getDoc(doc(db, 'playerProfiles', key)); if (s.exists()) remote = s.data(); } catch (e) {}
+      if (!local && currentStudent.guest) { try { local = JSON.parse(localStorage.getItem('sr_world_gast_' + currentStudent.name.toLowerCase().replace(/[^a-z0-9_]/g, '-')) || 'null'); } catch (e) {} }
+      if (!currentStudent.guest) { try { const s = await Promise.race([getDoc(doc(db, 'playerProfiles', key)), new Promise((_, rej) => setTimeout(rej, 3000))]); if (s.exists()) remote = s.data(); } catch (e) {} }
       const best = [local, remote].filter(Boolean).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0];
-      WLD.p = Object.assign(wNewProfile(), best || {}); delete WLD.p.x; delete WLD.p.z; delete WLD.p.t; delete WLD.p.emo; delete WLD.p.et;
+      WLD.p = Object.assign(wNewProfile(), best || {}); delete WLD.p.x; delete WLD.p.z; delete WLD.p.t; delete WLD.p.emo; delete WLD.p.et; delete WLD.p.say; delete WLD.p.st;
       WLD.key = key;
       ['wh', 'wf', 'wr', 'wb', 'ws', 'wa'].forEach(k => currentAvatarEquipped[k] = ''); Object.assign(currentAvatarEquipped, WLD.p.avatar);
     }
@@ -2468,6 +2490,7 @@
       const p = WLD.p; if (!p) return;
       p.updatedAt = Date.now(); p.name = currentStudent.name; p.classCode = currentStudent.code; p.avatar = { ...currentAvatarEquipped };
       try { localStorage.setItem(WLD.key, JSON.stringify(p)); } catch (e) {}
+      if (currentStudent.guest) { wEl('wSave').textContent = '📱 bewaard op dit apparaat'; return; }
       wEl('wSave').textContent = '⏳ opslaan…';
       clearTimeout(WLD.saveT);
       WLD.saveT = setTimeout(async () => {
@@ -2475,6 +2498,8 @@
         catch (e) { wEl('wSave').textContent = '📱 lokaal opgeslagen'; }
       }, now ? 0 : 1500);
     }
+    setInterval(() => { if (WLD.p && WLD.running) wSave(); }, 20000);
+    document.addEventListener('visibilitychange', () => { if (document.hidden && WLD.p) wSave(); });
     window.addEventListener('pagehide', () => { if (WLD.p) wSave(true); if (WLD.running) wNetStop(); });
 
     /* ---------- HUD, beloningen, eieren ---------- */
@@ -2496,7 +2521,7 @@
     function wReward(streak) {
       const p = WLD.p, xp = 5 + Math.min(streak, 10), coins = 1 + (streak > 0 && streak % 5 === 0 ? 2 : 0);
       p.xp += xp; p.coins += coins; if (p.totalCorrect % 20 === 0) p.mb++;
-      while (p.xp >= wNeed(p.level)) { p.xp -= wNeed(p.level); p.level++; p.coins += 10; p.mb += 3; wToast('🎉 Level ' + p.level + '! +10 🪙 +3 Ⓜ️', 3000); }
+      while (p.xp >= wNeed(p.level)) { p.xp -= wNeed(p.level); p.level++; p.coins += 10; p.mb += 3; wConfetti(); wToast('🎉 Level ' + p.level + '! +10 🪙 +3 Ⓜ️', 3000); }
       const e = p.eggs.find(x => !x.ready);
       if (e && ++e.prog >= e.need) { e.ready = true; wToast('🥚 Een ei is klaar! Open hem bij de kwekerij of in je eierenlijst', 4000); }
       const o = wTierOpen(); p.pass = (p.pass || 0) + 1 + (streak >= 5 ? 1 : 0); if (wTierOpen() > o) wToast('🎫 Nieuwe Game Pass-beloning!', 2500);
@@ -2641,6 +2666,9 @@
       if (mode === 'sprint') return wStartSprint();
       if (mode === 'duel') return wStartDuel();
       if (mode === 'groter') return wStartGroter();
+      if (mode === 'boom') return wStartBoom();
+      if (mode === 'cadeau') return wStartCadeau();
+      if (mode === 'slee') return wStartSlee();
       GM.mMax = GM.mHp = wMonHp();
       const g = wEl('wGame');
       g.innerHTML = `<div class="w-gtop"><span id="gHearts"></span><span id="gInfo"></span><button class="w-x" id="gQuit" title="Stoppen">✕</button></div><div id="gStage"></div><div id="gQ"></div><input id="gA" inputmode="numeric" autocomplete="off" placeholder="?"><button class="w-btn" id="gGo">OK</button><div id="gFb"></div>`;
@@ -2706,7 +2734,7 @@
       const p = WLD.p, acc = GM.total ? Math.round(GM.correct / GM.total * 100) : 0;
       if (GM.mode === 'race') p.bestRace = Math.max(p.bestRace, GM.correct);
       if (GM.mode === 'duel') p.bestDuel = Math.max(p.bestDuel || 0, GM.correct);
-      const third = GM.mode === 'battle' ? [GM.round - 1, 'monsters verslagen'] : GM.mode === 'race' ? [p.bestRace, 'record ballonnen'] : GM.mode === 'duel' ? [p.bestDuel, 'record duel'] : GM.mode === 'sprint' ? [GM.sprintT ? GM.sprintT + 's' : '-', 'jouw tijd (record ' + (p.bestSprint || '-') + 's)'] : GM.mode === 'vul' || GM.mode === 'rij' ? [p.bestStreak, 'beste reeks'] : GM.mode === 'bomb' || GM.mode === 'groter' ? [GM.correct, GM.mode === 'bomb' ? 'bommen ontmanteld' : 'goed in 45s'] : [GM.round - 1, 'borden klaar'];
+      const third = GM.mode === 'boom' ? [GM.deco, 'versieringen'] : GM.mode === 'cadeau' ? [GM.correct, 'cadeaus gevangen'] : GM.mode === 'slee' ? [GM.won ? '🏆' : '😬', GM.won ? 'Grinch verslagen!' : 'Grinch was sneller'] : GM.mode === 'battle' ? [GM.round - 1, 'monsters verslagen'] : GM.mode === 'race' ? [p.bestRace, 'record ballonnen'] : GM.mode === 'duel' ? [p.bestDuel, 'record duel'] : GM.mode === 'sprint' ? [GM.sprintT ? GM.sprintT + 's' : '-', 'jouw tijd (record ' + (p.bestSprint || '-') + 's)'] : GM.mode === 'vul' || GM.mode === 'rij' ? [p.bestStreak, 'beste reeks'] : GM.mode === 'bomb' || GM.mode === 'groter' ? [GM.correct, GM.mode === 'bomb' ? 'bommen ontmanteld' : 'goed in 45s'] : [GM.round - 1, 'borden klaar'];
       wSave(true); wHud();
       wShow(`<div class="w-card"><h2>${(GM.mode === 'battle' || GM.mode === 'bomb') && GM.hp <= 0 ? (GM.mode === 'bomb' ? '💥 Boem! De bom ging af' : '💔 Het monster wint deze keer') : '🏆 Goed gedaan!'}</h2>
         <div class="w-sum"><div><b>${GM.correct}</b>goed</div><div><b>${acc}%</b>nauwkeurig</div><div><b>${third[0]}</b>${third[1]}</div><div><b>${p.coins}</b>munten</div></div>
@@ -2780,9 +2808,97 @@
     }
     function wGroterPick(x) { if (!GM.on) return; const win = GM.q; if (!wJudge(x === win, win.q + ' = ' + win.a)) GM.end -= 2000; wGroterQ(); }
 
+    /* ---------- Kerst-extra's: gast, bonus, confetti, nieuwe spellen ---------- */
+    function wStartGuest() {
+      let n = ''; try { n = localStorage.getItem('sr_guest_name') || ''; } catch (e) {}
+      if (!n) { n = (prompt('Hoe heet je? (Je voortgang wordt bewaard op dit apparaat)') || '').trim().slice(0, 14) || 'Gast'; try { localStorage.setItem('sr_guest_name', n); } catch (e) {} }
+      Object.assign(currentStudent, { name: n, code: 'GAST', pin: '' });
+      openWorld();
+    }
+    function wXmasBonus() {
+      const d = new Date(), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(), p = WLD.p;
+      if (p.xmasDay === k) { wToast('🎅 Welkom terug, ' + currentStudent.name + '!', 2500); return; }
+      p.xmasDay = k; p.coins += 5; p.mb += 1; wSave(); wHud(); wConfetti();
+      wToast('🎁 Kerstcadeau! +5 🪙 +1 Ⓜ️ Kom morgen weer terug!', 4000);
+    }
+    function wConfetti() {
+      const r = wEl('worldRoot'), E = ['🎉', '❄️', '⭐', '🎄', '🎁', '🔔'];
+      for (let i = 0; i < 26; i++) { const c = document.createElement('span'); c.className = 'xconf'; c.textContent = E[i % 6]; c.style.left = Math.random() * 100 + '%'; c.style.animationDelay = Math.random() * .6 + 's'; r.appendChild(c); setTimeout(() => c.remove(), 3200); }
+    }
+    function wOpts3(q, n) { const set = new Set([q.a]); let k = 0; while (set.size < n && k++ < 80) { const d = q.a + rnd(-6, 6); if (d >= 0) set.add(d); } return [...set].sort(() => Math.random() - .5); }
+    const wBody = (mid, fb) => wTop + mid + '<div id="gFb">' + fb + '</div>';
+
+    /* Spel: Kerstboom versieren */
+    const BOOM_SPOTS = [[50, 14], [43, 28], [57, 30], [37, 44], [50, 46], [63, 44], [31, 62], [42, 64], [54, 62], [66, 62], [38, 80], [60, 80]], BOOM_ORN = ['🔴', '🟡', '🔵', '🎁', '⭐', '🔔', '🍬', '❄️', '🔴', '🟡', '🔵', '🎅'];
+    function wStartBoom() {
+      GM.deco = 0; GM.need = 12;
+      wEl('wGame').innerHTML = wBody('<div id="gStage"></div><div id="gQ"></div><div id="gOpts" class="w-opts"></div>', 'Goed antwoord = een versiering. 12 stuks en je boom is af! Fout = één versiering valt eraf.');
+      wEl('wGame').style.display = 'flex'; wEl('gQuit').onclick = wEnd; wBoomDraw(); wBoomQ();
+    }
+    function wBoomDraw() {
+      const s = wEl('gStage'); if (!s) return;
+      s.innerHTML = '<div style="position:relative;height:210px;width:260px;margin:0 auto"><div style="font-size:160px;line-height:1.1;text-align:center">🎄</div>' + BOOM_SPOTS.slice(0, GM.deco).map((p, i) => `<span style="position:absolute;left:${p[0]}%;top:${p[1] * .9}%;font-size:20px;transform:translate(-50%,-50%);animation:xtw 1.8s ${i * .15}s infinite">${BOOM_ORN[i]}</span>`).join('') + '</div>';
+      wEl('gInfo').textContent = '🎄 ' + GM.deco + '/' + GM.need; wEl('gHearts').textContent = '🔥 ' + GM.streak;
+    }
+    function wBoomQ() {
+      GM.q = wQuestion(); GM.lock = false; wEl('gQ').textContent = GM.q.q + (GM.q.t ? '' : ' = ?');
+      const o = wEl('gOpts'); o.innerHTML = '';
+      wOpts3(GM.q, 3).forEach(v => { const b = document.createElement('button'); b.className = 'w-ob'; b.textContent = v; b.onclick = () => wBoomPick(v); o.appendChild(b); });
+    }
+    function wBoomPick(v) {
+      if (!GM.on || GM.lock) return; GM.lock = true;
+      const ok = wJudge(v === GM.q.a, GM.q.a); GM.deco = ok ? GM.deco + 1 : Math.max(0, GM.deco - 1); wBoomDraw();
+      if (GM.deco >= GM.need) { wConfetti(); WLD.p.coins += 5; wFloat('⭐ Boom klaar! +5 🪙'); setTimeout(() => GM.on && wEnd(), 1200); return; }
+      setTimeout(() => { if (GM.on) wBoomQ(); }, ok ? 350 : 900);
+    }
+
+    /* Spel: Cadeautjes vangen */
+    function wStartCadeau() {
+      GM.end = Date.now() + 45000; GM.time = 45;
+      wEl('wGame').innerHTML = wBody('<div id="gQ"></div><div id="gStage" class="xstage"></div>', 'Tik het cadeau met het goede antwoord voordat het de grond raakt! Fout of te laat = −2 seconden.');
+      wEl('wGame').style.display = 'flex'; wEl('gQuit').onclick = wEnd;
+      GM.timer = setInterval(() => { GM.time = Math.max(0, Math.ceil((GM.end - Date.now()) / 1000)); wEl('gInfo').textContent = '⏱️ ' + GM.time + 's · ✅ ' + GM.correct; wEl('gHearts').textContent = '🔥 ' + GM.streak; if (GM.time <= 0) wEnd(); }, 250);
+      wCadeauQ();
+    }
+    function wCadeauQ() {
+      clearTimeout(GM.qt); GM.q = wQuestion(); GM.lock = false; wEl('gQ').textContent = GM.q.q + (GM.q.t ? '' : ' = ?');
+      const vals = wOpts3(GM.q, 4), dur = Math.max(3.5, 7 - GM.correct * .12), st = wEl('gStage'); st.innerHTML = '';
+      vals.forEach((v, i) => { const b = document.createElement('button'); b.className = 'xgift'; b.style.left = (i * 25 + 1) + '%'; b.style.animationDuration = dur + 's'; b.style.animationDelay = (i * .25) + 's'; b.innerHTML = '🎁<b>' + v + '</b>'; b.onclick = () => wCadeauPick(v); st.appendChild(b); });
+      GM.qt = setTimeout(() => { if (GM.on && !GM.lock) { GM.lock = true; wJudge(false, GM.q.a); GM.end -= 2000; setTimeout(() => GM.on && wCadeauQ(), 800); } }, (dur + .8) * 1000);
+    }
+    function wCadeauPick(v) {
+      if (!GM.on || GM.lock) return; GM.lock = true; clearTimeout(GM.qt);
+      const ok = wJudge(v === GM.q.a, GM.q.a); if (ok) wFloat('🎁 +1'); else GM.end -= 2000;
+      setTimeout(() => { if (GM.on) wCadeauQ(); }, ok ? 300 : 800);
+    }
+
+    /* Spel: Sleeënrace tegen de Grinch */
+    function wStartSlee() {
+      GM.me = 0; GM.gr = 0; GM.won = false;
+      wEl('wGame').innerHTML = wBody('<div id="gStage"></div><div id="gQ"></div><input id="gA" inputmode="numeric" autocomplete="off" placeholder="?"><button class="w-btn" id="gGo">OK</button>', 'Goed antwoord = vooruit! Fout = terug. Een reeks goede antwoorden geeft extra snelheid.');
+      wEl('wGame').style.display = 'flex'; wEl('gQuit').onclick = wEnd; wEl('gGo').onclick = wSleeAns;
+      wEl('gA').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); wSleeAns(); } };
+      GM.timer = setInterval(() => { GM.gr += .38; wSleeDraw(); if (GM.gr >= 100 && GM.on) { GM.won = false; wEnd(); } }, 250);
+      wSleeDraw(); wSleeQ();
+    }
+    function wSleeDraw() {
+      const s = wEl('gStage'); if (!s) return; const lane = (e, p) => `<div style="position:relative;height:44px;background:rgba(255,255,255,.18);border-radius:14px;margin:8px 0;overflow:hidden"><span style="position:absolute;left:calc(${Math.min(94, p)}% );top:4px;font-size:30px;transition:left .25s linear">${e}</span><span style="position:absolute;right:8px;top:6px;font-size:26px">🏁</span></div>`;
+      s.innerHTML = '<div style="width:min(520px,92%);margin:0 auto">' + lane('🛷', GM.me) + lane('👺', GM.gr) + '</div>';
+      wEl('gInfo').textContent = '🛷 ' + Math.round(GM.me) + '% · 👺 ' + Math.round(GM.gr) + '%'; wEl('gHearts').textContent = '🔥 ' + GM.streak;
+    }
+    function wSleeQ() { GM.q = wQuestion(); GM.lock = false; wEl('gQ').textContent = GM.q.q + (GM.q.t ? '' : ' = ?'); const a = wEl('gA'); a.value = ''; a.focus(); }
+    function wSleeAns() {
+      if (!GM.on || GM.lock) return; const v = parseInt(wEl('gA').value, 10); if (isNaN(v)) return; GM.lock = true;
+      const ok = wJudge(v === GM.q.a, GM.q.a); GM.me = Math.max(0, GM.me + (ok ? 8 + Math.min(GM.streak, 6) * 1.5 : -4)); wSleeDraw();
+      if (GM.me >= 100) { GM.me = 100; GM.won = true; WLD.p.coins += 5; WLD.p.mb += 1; wConfetti(); wFloat('🏆 Gewonnen! +5 🪙 +1 Ⓜ️'); wSleeDraw(); setTimeout(() => GM.on && wEnd(), 1200); return; }
+      setTimeout(() => { if (GM.on) wSleeQ(); }, ok ? 250 : 800);
+    }
+
     /* ---------- Multiplayer (zelfde klas) + minimap ---------- */
     let wLastPush = 0, wLastX = 1e9, wLastZ = 1e9;
     function wNetStart() {
+      WLD.tab = WLD.tab || Math.random().toString(36).slice(2); WLD.lrd = {}; WLD.lc = {};
+      clearInterval(WLD.lcT); WLD.lcT = setInterval(wLocalPush, 700);
       wLastX = 1e9; WLD.rd = {};
       WLD.netErr = false;
       try { WLD.unsub = onSnapshot(query(collection(db, 'playerProfiles'), where('classCode', '==', currentStudent.code)), snap => { const m = {}; snap.forEach(d => { const v = d.data(); if (d.id !== WLD.key && v.t && v.x != null) m[d.id] = v; }); WLD.rd = m; }, wNetFail); } catch (e) { wNetFail(e); }
@@ -2796,28 +2912,30 @@
       setDoc(doc(db, 'playerProfiles', WLD.key), { name: currentStudent.name, classCode: currentStudent.code, x: +pos.x.toFixed(2), z: +pos.z.toFixed(2), avatar: { ...currentAvatarEquipped }, level: p.level, t: n }, { merge: true }).catch(wNetFail);
     }
     function wNetStop() {
+      clearInterval(WLD.lcT); wLocalLeave(); WLD.lrd = {};
       clearInterval(WLD.netT); if (WLD.unsub) WLD.unsub(); WLD.unsub = null;
       setDoc(doc(db, 'playerProfiles', WLD.key), { t: 0 }, { merge: true }).catch(() => {});
       Object.values(WLD.rm).forEach(r => { wEndEmote(r.g); WLD.s.remove(r.g); }); WLD.rm = {}; WLD.rd = {};
     }
     function wNetUpdate(dt) {
-      const now = Date.now(), ids = Object.keys(WLD.rd).filter(id => now - (WLD.rd[id].t || 0) < 40000);
+      const RD = Object.assign({}, WLD.lrd || {}, WLD.rd), now = Date.now(), ids = Object.keys(RD).filter(id => now - (RD[id].t || 0) < 40000);
       Object.keys(WLD.rm).forEach(id => { if (!ids.includes(id)) { wEndEmote(WLD.rm[id].g); WLD.s.remove(WLD.rm[id].g); delete WLD.rm[id]; } });
       ids.forEach(id => {
-        const d = WLD.rd[id], sig = JSON.stringify(d.avatar); let r = WLD.rm[id];
+        const d = RD[id], sig = JSON.stringify(d.avatar); let r = WLD.rm[id];
         if (!r || r.sig !== sig) {
           if (r) { wEndEmote(r.g); WLD.s.remove(r.g); }
           const g = wMakeChar(d.avatar || {}); g.position.set(d.x, 0, d.z);
           const lb = wLabel(d.name + ' · Lv ' + (d.level || 1), 3.6, 0, 0, '#fde68a'); lb.scale.set(4.4, 1.1, 1); g.add(lb); lb.position.set(0, 3.6, 0);
-          WLD.s.add(g); r = WLD.rm[id] = { g, sig, et: d.et };
+          WLD.s.add(g); r = WLD.rm[id] = { g, sig, et: d.et, st: d.st };
         }
-        if (d.et && d.et !== r.et) { r.et = d.et; const ed = EMOTES.find(x => x.id === d.emo); if (ed) wPlayEmote(r.g, ed); }
+        if (d.st && d.st !== r.st) { r.st = d.st; if (SAYS[d.say]) wSpeech(r.g, SAYS[d.say]); }
+      if (d.et && d.et !== r.et) { r.et = d.et; const ed = EMOTES.find(x => x.id === d.emo); if (ed) wPlayEmote(r.g, ed); }
         const g = r.g, dx = d.x - g.position.x, dz = d.z - g.position.z, dist = Math.hypot(dx, dz), mv = dist > .08;
         if (mv) { const st = Math.min(dist, 7 * dt); g.position.x += dx / dist * st; g.position.z += dz / dist * st; let a = Math.atan2(dx, dz) - g.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); g.rotation.y += a * Math.min(1, dt * 10); }
         const sw = mv ? Math.sin(WLD.t * 14) * .9 : 0, u = g.userData; u.legs[0].rotation.x = sw; u.legs[1].rotation.x = -sw; u.arms[0].rotation.x = -sw; u.arms[1].rotation.x = sw; if (u.aura) u.aura.rotation.y += dt * 1.5;
         if (mv && u.em) wEndEmote(g); const ey = wAnimEmote(g, WLD.t, dt); g.position.y = ey === null ? 0 : ey;
       });
-      if (!WLD.netErr) wEl('wOnline').textContent = '👥 ' + (ids.length + 1) + ' online';
+      wEl('wOnline').textContent = (WLD.netErr || !navigator.onLine ? '📴 offline · 👥 ' : '👥 ') + (ids.length + 1) + (WLD.netErr || !navigator.onLine ? '' : ' online');
     }
     function wDrawMap() {
       const g = wEl('wMap').getContext('2d'), R = 75, sc = R / 34, dot = (x, z, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(R + x * sc, R + z * sc, r, 0, 6.283); g.fill(); };
@@ -2833,7 +2951,7 @@
 
 
     /* ---------- Onthouden accounts + speler kiezen ---------- */
-    function wNetFail(e) { console.warn(e); if (WLD.netErr) return; WLD.netErr = true; wEl('wOnline').textContent = '⚠️ geen toegang'; wToast('⚠️ Multiplayer: zet de Firestore-regels voor "playerProfiles" open', 7000); }
+    function wNetFail(e) { console.warn(e); if (WLD.netErr) return; if (!navigator.onLine) { WLD.netErr = true; return; } WLD.netErr = true; wEl('wOnline').textContent = '⚠️ geen toegang'; wToast('⚠️ Multiplayer: zet de Firestore-regels voor "playerProfiles" open', 7000); }
     const wEsc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     function wAccounts() { try { return JSON.parse(localStorage.getItem('sr_accounts') || '[]'); } catch (e) { return []; } }
     function wRememberAccount() {
@@ -2846,15 +2964,16 @@
       if (!o) {
         o = document.createElement('div'); o.id = 'wAcc'; document.body.appendChild(o);
         o.onclick = e => {
-          const t = e.target.closest('[data-pl],[data-new],[data-del],[data-x]'); if (!t) return; const d = t.dataset;
+          const t = e.target.closest('[data-pl],[data-new],[data-guest],[data-del],[data-x]'); if (!t) return; const d = t.dataset;
           if (d.pl !== undefined) { Object.assign(currentStudent, wAccounts()[+d.pl]); o.style.display = 'none'; openWorld(); }
+          else if (d.guest !== undefined) { o.style.display = 'none'; wStartGuest(); }
           else if (d.new !== undefined) { o.style.display = 'none'; window.__afterAuth = 'world'; showStudentSection('studentAuthChoiceSection'); }
           else if (d.del !== undefined) { const l = wAccounts(); l.splice(+d.del, 1); localStorage.setItem('sr_accounts', JSON.stringify(l)); wShowAccounts(); }
           else o.style.display = 'none';
         };
       }
       o.style.display = 'flex';
-      o.innerHTML = `<div class="w-card"><div class="w-h"><h2>👥 Wie speelt er?</h2><button class="w-x" data-x>✕</button></div><p>Kies je speler. Je hoeft niet opnieuw in te loggen.</p>${a.map((x, i) => `<button class="w-game" data-pl="${i}"><span class="gi">🧑‍🎓</span><span><b>${wEsc(x.name)}</b><small>Klas ${wEsc(x.code)}</small></span><span class="w-del" data-del="${i}" title="Vergeet deze speler">🗑️</span></button>`).join('')}<button class="w-btn big alt" data-new>➕ Ander account</button></div>`;
+      o.innerHTML = `<div class="w-card"><div class="w-h"><h2>🌍 Hoe wil je spelen?</h2><button class="w-x" data-x>✕</button></div><p>Kies je account, maak een nieuw account of speel zonder account.</p>${a.length ? '<h3>👤 Jouw accounts</h3>' : ''}${a.map((x, i) => `<button class="w-game" data-pl="${i}"><span class="gi">🧑‍🎓</span><span><b>${wEsc(x.name)}</b><small>Klas ${wEsc(x.code)}</small></span><span class="w-del" data-del="${i}" title="Vergeet deze speler">🗑️</span></button>`).join('')}<h3>Of kies</h3><button class="w-btn big" data-new>➕ Nieuw account maken of inloggen</button><button class="w-btn big alt" data-guest>🎮 Geen account (gast)${localStorage.getItem('sr_guest_name') ? ' · ' + wEsc(localStorage.getItem('sr_guest_name')) : ''}</button><p class="w-note">Zonder account blijft alles bewaard op dit apparaat. Je speelt dan niet samen met je klas.</p></div>`;
     }
     wEl('wSwitch').onclick = () => { wEl('wExitBtn').onclick(); wShowAccounts(); };
 
@@ -2868,6 +2987,8 @@
     const aura = c => [['t', [.9, .05], c, [0, .08, 0], [1.57, 0, 0]], ['t', [.65, .03], c, [0, .08, 0], [1.57, 0, 0]], ['s', [.1], c, [.9, .5, 0]], ['s', [.1], c, [-.45, 1, .78]], ['s', [.1], c, [-.45, 1.5, -.78]]];
     const EA = (id, n, c, x, y, z) => [['b', [.4, .02, .02], 0x1f2937, [x, y, z], [0, 0, .2]]];
     const ITEMS = [
+      I('wh', 'santa', 'Kerstmuts', 5, [['k', [.5, 1], 0xdc2626, [0, .85, 0], [0, 0, .15]], ['t', [.5, .1], 0xffffff, [0, .5, 0], [1.57, 0, 0]], ['s', [.14], 0xffffff, [.22, 1.4, 0]]]),
+      I('wh', 'rendier', 'Rendiergewei', 8, [['k', [.07, .6], 0x92602f, [-.3, .85, 0], [0, 0, .4]], ['k', [.07, .6], 0x92602f, [.3, .85, 0], [0, 0, -.4]], ['k', [.06, .35], 0x92602f, [-.5, 1.1, 0], [0, 0, .9]], ['k', [.06, .35], 0x92602f, [.5, 1.1, 0], [0, 0, -.9]]]),
       I('wh', 'tophat', 'Hoge hoed', 8, [['c', [.38, .38, .7], 0x111827, [0, .95, 0]], ['c', [.62, .62, .06], 0x111827, [0, .6, 0]], ['c', [.39, .39, .1], 0xdc2626, [0, .72, 0]]]),
       I('wh', 'cowboy', 'Cowboyhoed', 8, [['c', [.7, .7, .06], 0x92602f, [0, .58, 0]], ['c', [.36, .42, .32], 0xb7793d, [0, .78, 0]]]),
       I('wh', 'wizard', 'Tovenaarshoed', 12, [['c', [.7, .7, .06], 0x4c1d95, [0, .55, 0]], ['k', [.5, 1.3], 0x6d28d9, [0, 1.25, 0]], ['s', [.09], 0xfacc15, [0, 1.92, 0]]]),
@@ -2986,6 +3107,7 @@
       const def = EMOTES.find(x => x.id === id), p = WLD.p; if (!def || !WLD.running || wLocked()) return;
       if (def.c && !p.emotes.includes(id)) return;
       wPlayEmote(WLD.player, def); WLD.target = null;
+      WLD.lc.emo = id; WLD.lc.et = Date.now(); wLocalPush();
       setDoc(doc(db, 'playerProfiles', WLD.key), { emo: id, et: Date.now() }, { merge: true }).catch(() => {});
     }
     function wQuickRender() {
@@ -3002,6 +3124,38 @@
       const nw = wEl('wModal').querySelector('.w-items'); if (nw) nw.scrollTop = top;
     }
     wEl('wEmoBtn').onclick = wOpenEmotes;
+
+    /* ---------- Offline spelen: spelers op dit apparaat + Kerst-vrienden ---------- */
+    const WBC = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('sr_world_local') : null;
+    function wLocalPush() {
+      if (!WBC || !WLD.running || !WLD.pos || !WLD.p) return;
+      try { WBC.postMessage(Object.assign({ id: 'tab_' + WLD.tab, name: currentStudent.name, x: +WLD.pos.x.toFixed(2), z: +WLD.pos.z.toFixed(2), avatar: { ...currentAvatarEquipped }, level: WLD.p.level, t: Date.now() }, WLD.lc || {})); } catch (e) {}
+    }
+    function wLocalLeave() { if (WBC && WLD.tab) try { WBC.postMessage({ id: 'tab_' + WLD.tab, left: true }); } catch (e) {} }
+    if (WBC) WBC.onmessage = e => { const d = e.data; if (!d || !d.id || !WLD.lrd || d.id === 'tab_' + WLD.tab) return; if (d.left) delete WLD.lrd[d.id]; else WLD.lrd[d.id] = d; };
+
+
+    /* ---------- Praten (vaste zinnen, veilig voor kinderen) ---------- */
+    const SAYS = ['Hallo! 👋', 'Goed gedaan! 👍', 'Wil je samen spelen?', 'Vrolijk kerstfeest! 🎄', 'Hihi 😄', 'Kijk eens! 👀', 'Wacht even ✋', 'Bedankt! 🙏', 'Wat een leuke avatar!', 'Tot straks! 👋'];
+    function wOpenSay() {
+      wShow(`<div class="w-card"><div class="w-h"><h2>💬 Praten</h2><button class="w-x" data-close>✕</button></div><p class="w-note">Kies wat je wilt zeggen. Iedereen in de wereld ziet het boven je hoofd.</p>${SAYS.map((t, i) => `<button class="w-game" data-say="${i}"><span class="gi">💬</span><span><b>${t}</b></span></button>`).join('')}</div>`);
+    }
+    function wSpeech(g, text) {
+      const u = g.userData; if (u.sp) { g.remove(u.sp); u.sp.material.map.dispose(); u.sp.material.dispose(); u.sp = null; clearTimeout(u.spT); }
+      const c = document.createElement('canvas'); c.width = 512; c.height = 128; const x = c.getContext('2d');
+      x.fillStyle = 'rgba(255,255,255,.96)'; x.strokeStyle = '#b91c1c'; x.lineWidth = 6; x.beginPath(); x.roundRect(6, 6, 500, 100, 34); x.fill(); x.stroke();
+      x.beginPath(); x.moveTo(236, 104); x.lineTo(256, 126); x.lineTo(276, 104); x.fill();
+      let sz = 46; x.textAlign = 'center'; x.textBaseline = 'middle'; do { x.font = '800 ' + sz + 'px "Plus Jakarta Sans", sans-serif'; sz -= 2; } while (x.measureText(text).width > 470 && sz > 18);
+      x.fillStyle = '#7f1d1d'; x.fillText(text, 256, 58);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false })); sp.renderOrder = 7; sp.scale.set(4.6, 1.15, 1); sp.position.set(0, 5.4, 0);
+      g.add(sp); u.sp = sp; u.spT = setTimeout(() => { if (u.sp === sp) { g.remove(sp); sp.material.map.dispose(); sp.material.dispose(); u.sp = null; } }, 4500);
+    }
+    function wSay(i) {
+      const t = SAYS[i]; if (!t || !WLD.running || !WLD.player) return; wSpeech(WLD.player, t); WLD.lc.say = i; WLD.lc.st = Date.now(); wLocalPush();
+      setDoc(doc(db, 'playerProfiles', WLD.key), { say: i, st: Date.now() }, { merge: true }).catch(() => {});
+    }
+    wEl('wSayBtn').onclick = wOpenSay;
+
 
 
     /* ---------- M-Shop in de race (2D) + Google ---------- */
@@ -3330,6 +3484,18 @@
       window.addEventListener('resize', rs); rs();
       setTimeout(() => { wEl('wHint').style.opacity = 0; }, 9000);
       { const n=700,pa=new Float32Array(n*3);for(let i=0;i<n;i++){pa[i*3]=(Math.random()-.5)*90;pa[i*3+1]=Math.random()*30;pa[i*3+2]=(Math.random()-.5)*90}const gm=new THREE.BufferGeometry();gm.setAttribute("position",new THREE.BufferAttribute(pa,3));WLD.snow=new THREE.Points(gm,new THREE.PointsMaterial({color:0xffffff,size:.28,transparent:true,opacity:.9}));s.add(WLD.snow);const tk=()=>{if(WLD.running){const a=WLD.snow.geometry.attributes.position;for(let i=0;i<n;i++){a.array[i*3+1]-=.06;a.array[i*3]+=Math.sin(i+performance.now()/900)*.01;if(a.array[i*3+1]<0)a.array[i*3+1]=30}a.needsUpdate=true}requestAnimationFrame(tk)};tk(); }
+      { const far = (x, z) => !PORTALS.some(p => Math.hypot(p.x - x, p.z - z) < 6) && Math.hypot(x, z) > 9, cols = [0xef4444, 0x22c55e, 0x3b82f6, 0xa855f7, 0xf97316];
+        for (let i = 0; i < 16; i++) {
+          let x = 0, z = 0, k = 0; do { const an = rd() * 6.283, rad = 11 + rd() * 16; x = Math.cos(an) * rad; z = Math.sin(an) * rad; } while (!far(x, z) && k++ < 40);
+          const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rd() * 6; s.add(g); const w = M(0xffffff);
+          if (i % 3 === 0) {
+            add(new THREE.SphereGeometry(.7, 12, 10), w, 0, .7, 0, 1, g); add(new THREE.SphereGeometry(.5, 12, 10), w, 0, 1.65, 0, 1, g); add(new THREE.SphereGeometry(.34, 12, 10), w, 0, 2.35, 0, 1, g);
+            add(new THREE.ConeGeometry(.07, .4, 6), M(0xf97316), 0, 2.35, .4, 0, g).rotation.x = 1.57; add(new THREE.TorusGeometry(.32, .08, 6, 12), M(0xdc2626), 0, 2.02, 0, 0, g).rotation.x = 1.57;
+            [-.12, .12].forEach(ex => add(new THREE.SphereGeometry(.04, 6, 6), M(0x111827), ex, 2.45, .3, 0, g)); add(new THREE.CylinderGeometry(.22, .22, .3, 10), M(0x111827), 0, 2.78, 0, 0, g);
+          } else {
+            const c = cols[i % 5]; add(new THREE.BoxGeometry(.9, .9, .9), M(c), 0, .45, 0, 1, g); add(new THREE.BoxGeometry(.95, .14, .95), M(0xfacc15), 0, .45, 0, 0, g); add(new THREE.BoxGeometry(.14, .95, .95), M(0xfacc15), 0, .45, 0, 0, g);
+          }
+        } }
       WLD.ready = true;
     }
     function wLabel(txt, y, x, z, col) {
@@ -3469,21 +3635,18 @@
       wUpdate(Math.min(.05, WLD.clock.getDelta())); WLD.r.render(WLD.s, WLD.cam);
     }
     async function openWorld() {
+      currentStudent.guest = currentStudent.code === 'GAST';
       if (typeof THREE === 'undefined') { alert('De 3D-wereld kon niet laden. Controleer je internetverbinding.'); return; }
       wEl('worldRoot').style.display = 'block'; wEl('wLoad').style.display = 'grid';
       await wLoadProfile();
       if (!WLD.ready) wInit();
       WLD.zones.forEach(z => z.in = true);
-      wBuildPlayer(); wBuildPet(); wHud(); wSave();
+      wBuildPlayer(); wBuildPet(); wHud(); wSave(); wXmasBonus();
       wEl('wLoad').style.display = 'none'; wEl('wHint').style.opacity = 1;
       WLD.running = true; WLD.clock.getDelta(); wLoop(); wNetStart();
     }
-    wEl('chooseWorldBtn').addEventListener('click', () => {
-      wRememberAccount(); const a = wAccounts();
-      if (a.length > 1) wShowAccounts();
-      else if (a.length === 1) { Object.assign(currentStudent, a[0]); openWorld(); }
-      else { window.__afterAuth = 'world'; showStudentSection('studentAuthChoiceSection'); }
-    });
+    wEl('chooseWorldBtn').addEventListener('click', () => { wRememberAccount(); wShowAccounts(); });
+    wEl('chooseWorldGuestBtn').addEventListener('click', () => wStartGuest());
     wEl('chooseTasksBtn').addEventListener('click', () => { window.__afterAuth = null; });
   </script>
 </body>
