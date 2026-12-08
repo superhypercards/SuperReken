@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#b91c1c" />
   <!-- Aangepaste Content Security Policy zodat Firebase Auth & Google Sign-In werken op GitHub Pages -->
   <meta http-equiv="Content-Security-Policy" content="default-src * 'self' 'unsafe-inline' 'unsafe-eval' data: gap: https://*.firebaseio.com https://*.googleapis.com https://*.gstatic.com https://accounts.google.com; style-src * 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src * 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://*.firebaseio.com https://accounts.google.com;">
-  <title>🎄 SuperReken</title>
+  <title>🎄 SuperReken — Kerst Editie</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -575,6 +575,8 @@
         <ul style="margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; display: flex; flex-direction: column; gap: 8px;">
           <li><strong>🎄 Kerst Editie</strong> Rood-groen thema, sneeuw, een knipperend lichtsnoer en een 3D-wereld vol sneeuwpoppen, cadeaus en versierde bomen.</li>
           <li><strong>👥 Echte spelers, ook zonder account</strong> Gasten spelen samen in één gastenwereld en zien elkaar echt lopen, praten en emotes doen. Offline zie je spelers op hetzelfde apparaat.</li>
+          <li><strong>🐉 Klasdoel & Wereld-voortgang</strong> Docenten zien per klas hoe leerlingen oefenen in de 3D-wereld, stellen een weekdoel in (Reuzenmonster) en downloaden een CSV. Leerlingen volgen hun doel bovenin.</li>
+          <li><strong>📺 Digibord-modus en Afbreken & Terug</strong> Gerepareerd: groot beeld voor het digibord en terug naar de lobby.</li>
           <li><strong>🎮 Zonder account spelen</strong> Speel de 3D Wereld nu als gast, zonder klascode of pincode.</li>
           <li><strong>💾 Alles op je apparaat</strong> Level, munten, huisdieren en avatar worden automatisch bewaard op je eigen apparaat, ook als je gast bent.</li>
           <li><strong>🎁 Kerstdorp met 3 nieuwe spellen</strong> Kerstboom versieren, Cadeautjes vangen en Sleeënrace tegen de Grinch.</li>
@@ -1148,6 +1150,14 @@
     @keyframes xtw{0%,100%{opacity:1}50%{opacity:.35}}
     #xmasSnow{position:fixed;inset:0;width:100%;height:100%;z-index:9980;pointer-events:none}
     body{padding-top:44px !important}
+    body.board-on{overflow:hidden}
+    body.board-on #teacherScreenPlaying{position:fixed;inset:0;z-index:9995;border-radius:0;border:0;padding:28px 44px;overflow:auto;background:linear-gradient(160deg,#7f1d1d,#14532d) !important}
+    body.board-on #teacherActiveCodeDisplay{font-size:64px !important}
+    body.board-on #teacherRoundStatusTitle{font-size:44px !important;color:#7f1d1d !important}
+    body.board-on #teacherTimerClock{font-size:44px !important}
+    body.board-on #classTotalSommenCount,body.board-on #classAccuracyDisplay{font-size:68px !important}
+    body.board-on #teacherActivePlayingMsg > div:not(.pulse-dot){font-size:44px !important}
+    body.board-on #leaderboardTitleHeader{font-size:34px !important;color:#fff !important}
     .xstage{position:relative;height:290px;overflow:hidden;width:min(520px,100%);margin:6px auto;background:linear-gradient(#0c4a6e55,#ffffff22);border-radius:18px}
     .xgift{position:absolute;top:-70px;width:23%;background:none;border:0;font-size:46px;line-height:1;cursor:pointer;animation:xfall linear forwards;color:#fff}
     .xgift b{display:block;font-size:20px;background:#b91c1c;border-radius:10px;padding:2px 0;margin-top:2px}
@@ -1897,7 +1907,10 @@
         } else if (targetTab === 'rapporten') {
           document.getElementById('teacherTabRapporten').classList.add('active');
           loadReportsStudentList();
-        } else if (targetTab === 'race') {
+        } else if (targetTab === 'wereld') {
+document.getElementById('teacherTabWereld').classList.add('active');
+loadWereldTab();
+} else if (targetTab === 'race') {
           document.getElementById('teacherTabRace').classList.add('active');
           const raceCode = Math.floor(100000 + Math.random() * 900000).toString();
           document.getElementById('liveGameCodeBig').textContent = raceCode;
@@ -1910,7 +1923,47 @@
       });
     });
 
-    async function createWaitingGameSession(raceCode) {
+    let wrdRows = [];
+async function loadWereldTab() {
+const sel = document.getElementById('wrdClass'), st = document.getElementById('wrdStatus'); sel.innerHTML = ''; st.textContent = 'Klassen laden…';
+try {
+const snap = await getDocs(query(collection(db, 'teacherClasses'), where('teacherEmail', '==', currentUser.email)));
+snap.forEach(d => { const c = d.data(), o = document.createElement('option'); o.value = c.classCode; o.textContent = c.className + ' (' + c.classCode + ')'; sel.appendChild(o); });
+if (!sel.options.length) { st.textContent = 'Je hebt nog geen klassen. Maak eerst een klas aan bij "Klassen".'; document.getElementById('wrdTable').innerHTML = ''; return; }
+await loadWereldClass();
+} catch (e) { st.textContent = 'Fout bij laden: ' + e.message; }
+}
+async function loadWereldClass() {
+const code = document.getElementById('wrdClass').value, st = document.getElementById('wrdStatus'), tb = document.getElementById('wrdTable'); if (!code) return;
+st.textContent = 'Laden…'; tb.innerHTML = '';
+try {
+const g = await getDoc(doc(db, 'classGoals', code)), goal = g.exists() ? g.data() : { target: 100, reward: 5 };
+document.getElementById('wrdTarget').value = goal.target; document.getElementById('wrdReward').value = goal.reward;
+const snap = await getDocs(query(collection(db, 'playerProfiles'), where('classCode', '==', code))), wk = wWeek(); wrdRows = [];
+snap.forEach(d => { const p = d.data(); if (!p.name) return; const tot = p.totalAnswered || 0; wrdRows.push({ naam: p.name, level: p.level || 1, week: p.weekly && p.weekly.w === wk ? p.weekly.n : 0, goed: p.totalCorrect || 0, acc: tot ? Math.round((p.totalCorrect || 0) / tot * 100) : 0, huisdieren: (p.pets || []).length, reeks: p.bestStreak || 0 }); });
+wrdRows.sort((a, b) => b.week - a.week || b.level - a.level);
+if (!wrdRows.length) { st.textContent = 'Nog geen leerlingen die de 3D-wereld hebben gespeeld in deze klas.'; return; }
+const done = wrdRows.filter(r => r.week >= goal.target).length;
+st.textContent = wrdRows.length + ' leerlingen · ' + done + ' hebben het weekdoel (' + goal.target + ') gehaald';
+tb.innerHTML = '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden"><thead><tr style="background:#fee2e2;text-align:left">' + ['Naam', 'Level', 'Deze week', 'Goed totaal', 'Nauwkeurig', '🐾', 'Beste reeks'].map(h => '<th style="padding:10px">' + h + '</th>').join('') + '</tr></thead><tbody>' +
+wrdRows.map(r => { const pct = Math.min(100, Math.round(r.week / goal.target * 100)); return '<tr style="border-top:1px solid #e5e7eb"><td style="padding:10px"><b>' + wEsc(r.naam) + '</b></td><td style="padding:10px">' + r.level + '</td><td style="padding:10px;min-width:150px"><div style="background:#e5e7eb;border-radius:8px;height:12px"><div style="width:' + pct + '%;height:12px;border-radius:8px;background:' + (pct >= 100 ? '#15803d' : '#dc2626') + '"></div></div><small>' + r.week + ' / ' + goal.target + '</small></td><td style="padding:10px">' + r.goed + '</td><td style="padding:10px">' + r.acc + '%</td><td style="padding:10px">' + r.huisdieren + '</td><td style="padding:10px">' + r.reeks + '</td></tr>'; }).join('') + '</tbody></table></div>';
+} catch (e) { st.textContent = 'Fout bij laden: ' + e.message; }
+}
+document.getElementById('wrdLoad').addEventListener('click', loadWereldClass);
+document.getElementById('wrdClass').addEventListener('change', loadWereldClass);
+document.getElementById('wrdSaveGoal').addEventListener('click', async () => {
+const code = document.getElementById('wrdClass').value, st = document.getElementById('wrdStatus'); if (!code) { st.textContent = 'Kies eerst een klas.'; return; }
+const target = Math.max(10, parseInt(document.getElementById('wrdTarget').value, 10) || 100), reward = Math.max(0, parseInt(document.getElementById('wrdReward').value, 10) || 0);
+try { await setDoc(doc(db, 'classGoals', code), { classCode: code, target, reward, teacherEmail: currentUser.email, updatedAt: Date.now() }); st.textContent = '✅ Klasdoel opgeslagen: ' + target + ' goede antwoorden per week, beloning ' + reward + ' Ⓜ️.'; loadWereldClass(); }
+catch (e) { st.textContent = 'Opslaan mislukt: ' + e.message; }
+});
+document.getElementById('wrdCsv').addEventListener('click', () => {
+if (!wrdRows.length) { document.getElementById('wrdStatus').textContent = 'Laad eerst een klas met leerlingen.'; return; }
+const csv = '\ufeffNaam;Level;Deze week;Goed totaal;Nauwkeurigheid %;Huisdieren;Beste reeks\n' + wrdRows.map(r => [r.naam, r.level, r.week, r.goed, r.acc, r.huisdieren, r.reeks].join(';')).join('\n');
+const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'wereld-voortgang.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+
+async function createWaitingGameSession(raceCode) {
       const skill = document.getElementById('raceSkillSelect').value;
       const difficulty = document.getElementById('teacherDifficultySelect').value;
       try {
@@ -2423,19 +2476,31 @@
     }
 
     document.getElementById("backToLobbyBtn").addEventListener('click', async () => {
-      if (globalTimerInterval) clearInterval(globalTimerInterval);
-      const raceCode = document.getElementById('liveGameCodeBig').textContent;
-      try {
-        await setDoc(doc(db, "activeGames", raceCode), {
-          code: raceCode,
-          status: 'waiting',
-          round: 1,
-          createdAt: new Date().toISOString()
-        });
-      } catch(e) {}
-    });
+if (globalTimerInterval) { clearInterval(globalTimerInterval); globalTimerInterval = null; }
+if (unsubscribeLiveStats) { unsubscribeLiveStats(); unsubscribeLiveStats = null; }
+wBoard(false);
+const raceCode = document.getElementById('liveGameCodeBig').textContent;
+currentRaceRound = 1;
+document.getElementById('nextRoundBtn').style.display = 'none';
+document.getElementById('teacherScreenPlaying').style.display = 'none';
+document.getElementById('teacherScreenLobby').style.display = 'flex';
+document.getElementById('teacherActiveCodeDisplay').textContent = raceCode;
+try {
+await setDoc(doc(db, "activeGames", raceCode), { code: raceCode, skill: document.getElementById('raceSkillSelect').value, difficulty: document.getElementById('teacherDifficultySelect').value, round: 1, status: 'waiting', createdAt: new Date().toISOString() });
+} catch (e) {}
+});
 
-    /* ================= 3D WERELD + EIEREN + SPELLEN ================= */
+/* ---------- Digibord-modus ---------- */
+function wBoard(on) {
+document.body.classList.toggle('board-on', on);
+document.getElementById('boardBtn').textContent = on ? '✖ Digibord sluiten' : '📺 Digibord-modus';
+try { if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+}
+document.getElementById('boardBtn').addEventListener('click', () => wBoard(!document.body.classList.contains('board-on')));
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('board-on')) wBoard(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('board-on')) wBoard(false); });
+
+/* ================= 3D WERELD + EIEREN + SPELLEN ================= */
     const wEl = id => document.getElementById(id);
     const WLD = { tryOn: {}, rm: {}, rd: {}, ready: false, running: false, p: null, keys: {}, target: null, camAng: 0, zones: [], discs: [], t: 0, pos: null, afterAuth: null };
     const GM = { on: false };
@@ -2505,6 +2570,7 @@
     /* ---------- HUD, beloningen, eieren ---------- */
     const wNeed = l => 40 + l * 20;
     function wHud() {
+wBossPill();
       const p = WLD.p, n = wNeed(p.level);
       wEl('wName').textContent = '👤 ' + currentStudent.name;
       wEl('wLvl').textContent = 'Lv ' + p.level;
@@ -2526,7 +2592,7 @@
       if (e && ++e.prog >= e.need) { e.ready = true; wToast('🥚 Een ei is klaar! Open hem bij de kwekerij of in je eierenlijst', 4000); }
       const o = wTierOpen(); p.pass = (p.pass || 0) + 1 + (streak >= 5 ? 1 : 0); if (wTierOpen() > o) wToast('🎫 Nieuwe Game Pass-beloning!', 2500);
       const dl = wDaily(); if (++dl.n >= DAILY && !dl.done) { dl.done = true; p.mb += 5; wToast('🎯 Dagdoel gehaald! +5 Ⓜ️', 3000); }
-      wFloat('+' + xp + ' XP'); wHud(); return { xp, coins };
+      wWeekAdd(); wFloat('+' + xp + ' XP'); wHud(); return { xp, coins };
     }
     const RAR = { Gewoon: '#cbd5e1', Zeldzaam: '#60a5fa', Episch: '#c084fc', Legendarisch: '#fbbf24' };
     function wHatch(i) {
@@ -2946,7 +3012,22 @@
       Object.values(WLD.rm).forEach(r => dot(r.g.position.x, r.g.position.z, 4, '#fbbf24'));
       dot(WLD.pos.x, WLD.pos.z, 6, '#7c3aed'); dot(WLD.pos.x, WLD.pos.z, 3.5, '#fff'); g.restore();
     }
-    const DAILY = 20;
+    /* ---------- Klasdoel: Reuzenmonster (weekdoel) ---------- */
+WLD.goal = { target: 100, reward: 5, teacher: false };
+function wWeek() { const d = new Date(), t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7)); const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return t.getUTCFullYear() + '-W' + String(Math.ceil(((t - y) / 864e5 + 1) / 7)).padStart(2, '0'); }
+function wGoalN() { const p = WLD.p; return p && p.weekly && p.weekly.w === wWeek() ? p.weekly.n : 0; }
+function wWeekAdd() { const p = WLD.p, w = wWeek(); if (!p.weekly || p.weekly.w !== w) p.weekly = { w, n: 0 }; p.weekly.n++; wBossPill(); }
+function wBossPill() { const e = wEl('wBossPill'); if (!e) return; const n = wGoalN(), g = WLD.goal, done = WLD.p && WLD.p.goalClaim === wWeek(); e.textContent = '🐉 ' + (done ? '✓ gehaald' : Math.min(n, g.target) + '/' + g.target); e.onclick = wOpenBoss; }
+async function wLoadGoal() {
+  WLD.goal = { target: 100, reward: 5, teacher: false };
+  if (!currentStudent.guest) { try { const s = await Promise.race([getDoc(doc(db, 'classGoals', currentStudent.code)), new Promise((_, r) => setTimeout(r, 3000))]); if (s.exists()) { const d = s.data(); WLD.goal = { target: Math.max(1, +d.target || 100), reward: Math.max(0, +d.reward || 0), teacher: true }; } } catch (e) {} }
+  wBossPill();
+}
+function wOpenBoss() {
+  const n = wGoalN(), g = WLD.goal, pct = Math.min(100, Math.round(n / g.target * 100)), claimed = WLD.p.goalClaim === wWeek(), ready = n >= g.target && !claimed;
+  wShow(`<div class="w-card"><div class="w-h"><h2>🐉 Reuzenmonster</h2><button class="w-x" data-close>✕</button></div><p>${g.teacher ? 'Je docent heeft dit weekdoel ingesteld.' : 'Standaard weekdoel (je docent heeft nog geen doel ingesteld).'} Beantwoord ${g.target} sommen goed deze week en versla het Reuzenmonster!</p><div style="font-size:80px;text-align:center;line-height:1.1">${pct >= 100 ? '😵' : '🐉'}</div><div style="background:rgba(0,0,0,.15);border-radius:12px;height:22px;margin:10px 0;overflow:hidden"><div style="width:${pct}%;height:22px;background:linear-gradient(#ef4444,#b91c1c)"></div></div><p style="text-align:center"><b>${Math.min(n, g.target)} / ${g.target}</b> goede antwoorden deze week</p>${claimed ? '<p style="text-align:center">✅ Beloning al opgehaald. Tot volgende week!</p>' : ready ? `<button class="w-btn big" data-bossclaim="1">🎁 Haal beloning op (+${g.reward} Ⓜ️)</button>` : `<p class="w-note">Beloning: ${g.reward} Ⓜ️ zodra je het doel haalt.</p>`}</div>`);
+}
+const DAILY = 20;
     function wDaily() { const p = WLD.p, d = new Date().toISOString().slice(0, 10); if (!p.daily || p.daily.d !== d) p.daily = { d, n: 0, done: false }; return p.daily; }
 
 
@@ -3638,7 +3719,7 @@
       currentStudent.guest = currentStudent.code === 'GAST';
       if (typeof THREE === 'undefined') { alert('De 3D-wereld kon niet laden. Controleer je internetverbinding.'); return; }
       wEl('worldRoot').style.display = 'block'; wEl('wLoad').style.display = 'grid';
-      await wLoadProfile();
+      await wLoadProfile(); await wLoadGoal();
       if (!WLD.ready) wInit();
       WLD.zones.forEach(z => z.in = true);
       wBuildPlayer(); wBuildPet(); wHud(); wSave(); wXmasBonus();
