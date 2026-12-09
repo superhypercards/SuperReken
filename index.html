@@ -577,6 +577,7 @@
           <li><strong>👥 Echte spelers, ook zonder account</strong> Gasten spelen samen in één gastenwereld en zien elkaar echt lopen, praten en emotes doen. Offline zie je spelers op hetzelfde apparaat.</li>
           <li><strong>🐉 Klasdoel & Wereld-voortgang</strong> Docenten zien per klas hoe leerlingen oefenen in de 3D-wereld, stellen een weekdoel in (Reuzenmonster) en downloaden een CSV. Leerlingen volgen hun doel bovenin.</li>
           <li><strong>📺 Digibord-modus en Afbreken & Terug</strong> Gerepareerd: groot beeld voor het digibord en terug naar de lobby.</li>
+          <li><strong>🧮 Somsoorten voor leerkrachten</strong> Bij een race en bij taken zie je nu welke sommen er komen (bijv. Tafels · Uitdagend), met uitleg en voorbeelden. Alle 14 categorieën werken en elke moeilijkheidsgraad verschilt echt. Procenten, breuken, klokkijken, geld, kommagetallen, kwadraten, machten en metrisch zijn nieuw als sommen.</li>
           <li><strong>🎮 Zonder account spelen</strong> Speel de 3D Wereld nu als gast, zonder klascode of pincode.</li>
           <li><strong>💾 Alles op je apparaat</strong> Level, munten, huisdieren en avatar worden automatisch bewaard op je eigen apparaat, ook als je gast bent.</li>
           <li><strong>🎁 Kerstdorp met 3 nieuwe spellen</strong> Kerstboom versieren, Cadeautjes vangen en Sleeënrace tegen de Grinch.</li>
@@ -985,9 +986,18 @@
                 <option value="kwadraten">Kwadraten & Worteltrekken (√)</option>
                 <option value="machten">Machten & Exponenten (x²)</option>
                 <option value="metrisch">Lengte, Inhoud & Oppervlakte (m, L, kg)</option>
-              </optgroup>
-            </select>
-          </div>
+</optgroup>
+</select>
+</div>
+<div class="field-group">
+<label style="font-size: 14px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 6px;">Moeilijkheidsgraad:</label>
+<select class="field" id="teacherTaskDiff">
+<option value="easy">Makkelijk</option>
+<option value="medium" selected>Gemiddeld</option>
+<option value="hard">Uitdagend</option>
+</select>
+<div id="taskPreview"></div>
+</div>
 
           <div class="field-group">
             <label style="font-size: 14px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 6px;">Aantal Sommen te maken:</label>
@@ -1049,6 +1059,15 @@
                       <option value="tafels">Tafels (×)</option>
                       <option value="delen">Delen (:)</option>
                       <option value="procenten">Procenten (%)</option>
+<option value="getalpatronen">Getalpatronen & Reeksen</option>
+<option value="vergelijken">Vergelijken & Ordenen</option>
+<option value="breuken">Breuken</option>
+<option value="klokkijken">Klokkijken & Tijd</option>
+<option value="geldrekenen">Geldrekenen</option>
+<option value="kommagetallen">Kommagetallen</option>
+<option value="kwadraten">Kwadraten & Wortels (√)</option>
+<option value="machten">Machten & Exponenten</option>
+<option value="metrisch">Lengte, Inhoud & Gewicht</option>
                     </select>
                   </div>
                   <div>
@@ -1057,9 +1076,10 @@
                       <option value="easy">Makkelijk</option>
                       <option value="medium" selected>Gemiddeld</option>
                       <option value="hard">Uitdagend</option>
-                    </select>
-                  </div>
-                </div>
+</select>
+</div>
+</div>
+<div id="racePreview"></div>
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 16px;">
                 <div style="font-size: 14px; color: var(--muted);">Laat leerlingen de bovenstaande code invoeren om te joinen. Klik daarna op Start.</div>
@@ -1093,7 +1113,8 @@
               <div style="background: #fee2e2; color: var(--primary); padding: 8px 16px; border-radius: 12px; font-weight: 800;" id="teacherTimerClock">Tijd over: 02:00</div>
             </div>
 
-            <div id="teacherResultsContainer" style="display: none; flex-direction: column; flex: 1;">
+            <div id="teacherSumLabel" style="background: white; border: 2px dashed #fca5a5; border-radius: 14px; padding: 10px 16px; margin-bottom: 14px; font-weight: 800; color: #7f1d1d; font-size: 16px;"></div>
+<div id="teacherResultsContainer" style="display: none; flex-direction: column; flex: 1;">
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
                 <div style="background: white; border: 1px solid var(--border); border-radius: 14px; padding: 16px; text-align: center;">
                   <div style="font-size: 14px; color: var(--muted); font-weight: 600;">Totaal Gemaakte Sommen (Klas)</div>
@@ -1151,6 +1172,7 @@
     #xmasSnow{position:fixed;inset:0;width:100%;height:100%;z-index:9980;pointer-events:none}
     body{padding-top:44px !important}
     body.board-on{overflow:hidden}
+    body.board-on #teacherSumLabel{font-size:30px !important}
     body.board-on #teacherScreenPlaying{position:fixed;inset:0;z-index:9995;border-radius:0;border:0;padding:28px 44px;overflow:auto;background:linear-gradient(160deg,#7f1d1d,#14532d) !important}
     body.board-on #teacherActiveCodeDisplay{font-size:64px !important}
     body.board-on #teacherRoundStatusTitle{font-size:44px !important;color:#7f1d1d !important}
@@ -1751,8 +1773,8 @@
           let amount = d.amount || 20;
           listEl.innerHTML += `
             <div class="class-item">
-              <div class="class-item-info"><span>Taak: ${d.skill.toUpperCase()} (${amount} sommen)</span></div>
-              <button class="btn btn-primary start-task-btn" data-skill="${d.skill}" data-amount="${amount}" type="button" style="width: auto; padding: 6px 14px; font-size: 14px;">Start Taak</button>
+              <div class="class-item-info"><span>Taak: ${sumLabel(d.skill, d.difficulty)} (${amount} sommen)</span></div>
+              <button class="btn btn-primary start-task-btn" data-skill="${d.skill}" data-diff="${d.difficulty || 'medium'}" data-amount="${amount}" type="button" style="width: auto; padding: 6px 14px; font-size: 14px;">Start Taak</button>
             </div>
           `;
         });
@@ -1765,7 +1787,7 @@
         document.querySelectorAll('.start-task-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             activeStudentMode = 'task';
-            currentStudent.topic = btn.getAttribute('data-skill');
+            currentStudent.topic = btn.getAttribute('data-skill'); currentStudent.difficulty = btn.getAttribute('data-diff') || 'medium';
             currentStudent.targetAmount = parseInt(btn.getAttribute('data-amount')) || 20;
             currentStudent.completedCount = 0; currentStudent.correctCount = 0; currentStudent.totalCount = 0; currentStudent.score = 0;
             document.getElementById('miniScoreVal').textContent = currentStudent.score;
@@ -1778,32 +1800,77 @@
       } catch (e) {}
     }
 
-    function generateQuestion() {
+    /* ---------- Somsoorten-catalogus (leerkracht ziet wat er komt) ---------- */
+const ri = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a, pick = a => a[ri(0, a.length - 1)];
+const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹', sup = n => String(n).split('').map(c => SUPD[+c]).join(''), gcd = (a, b) => b ? gcd(b, a % b) : a;
+function dv(units, dec) {
+  const neg = units < 0 ? '-' : '', u = Math.abs(units), f = 10 ** dec, whole = Math.floor(u / f), fr = String(u % f).padStart(dec, '0'), out = [];
+  if (!dec || !(u % f)) { out.push(neg + whole); if (dec) { out.push(neg + whole + ',0'); out.push(neg + whole + ',' + '0'.repeat(dec)); } }
+  else { out.push(neg + whole + ',' + fr); const t = fr.replace(/0+$/, ''); if (t !== fr) out.unshift(neg + whole + ',' + t); }
+  return [...new Set(out)].join('|');
+}
+const DIFFN = { easy: 'Makkelijk', medium: 'Gemiddeld', hard: 'Uitdagend' }, fm = (u, d) => dv(u, d).split('|')[0];
+const SUMS = {
+  optellen: { n: 'Optellen (+)', d: { easy: 'Optellen met getallen tot ongeveer 12', medium: 'Optellen met getallen tot ongeveer 50', hard: 'Optellen met getallen tot ongeveer 200' },
+    mk: df => { const m = { easy: 10, medium: 50, hard: 200 }[df], a = ri(2, m + 1), b = ri(2, m + 1); return [`${a} + ${b} = ?`, a + b]; } },
+  aftrekken: { n: 'Aftrekken (-)', d: { easy: 'Aftrekken met getallen tot ongeveer 15', medium: 'Aftrekken met getallen tot ongeveer 55', hard: 'Aftrekken met getallen tot ongeveer 205' },
+    mk: df => { const m = { easy: 10, medium: 50, hard: 200 }[df], a = ri(5, m + 4), b = ri(1, a); return [`${a} - ${b} = ?`, a - b]; } },
+  tafels: { n: 'Tafels (×)', d: { easy: 'Tafels van 1 t/m 5 en de tafel van 10', medium: 'Alle tafels van 1 t/m 10', hard: 'Moeilijke tafels (6 t/m 12) en soms tweecijferig × eencijferig (bijv. 14 × 6)' },
+    mk: df => { let a, b; if (df === 'easy') { a = pick([1, 2, 3, 4, 5, 10]); b = ri(1, 10); } else if (df === 'medium') { a = ri(1, 10); b = ri(1, 10); } else if (Math.random() < .35) { a = ri(11, 25); b = ri(3, 9); } else { a = ri(6, 12); b = ri(6, 12); } return [`${a} × ${b} = ?`, a * b]; } },
+  delen: { n: 'Delen (:)', d: { easy: 'Delen met 2 t/m 5, uitkomst tot 10', medium: 'Delen met 2 t/m 10, uitkomst tot 10', hard: 'Delen met 6 t/m 12, uitkomst tot 15 (bijv. 132 : 12)' },
+    mk: df => { let d, u; if (df === 'easy') { d = ri(2, 5); u = ri(1, 10); } else if (df === 'medium') { d = ri(2, 10); u = ri(1, 10); } else { d = ri(6, 12); u = ri(6, 15); } return [`${d * u} : ${d} = ?`, u]; } },
+  procenten: { n: 'Procenten (%)', d: { easy: '10%, 25% en 50% van mooie getallen (bijv. 50% van 80)', medium: '10%, 20%, 25%, 50% en 75% van getallen tot 400', hard: '5%, 15%, 30%, 35% en 60% van veelvouden van 20' },
+    mk: df => { const P = { easy: [10, 25, 50], medium: [10, 20, 25, 50, 75], hard: [5, 15, 30, 35, 60] }[df], B = { easy: [20, 40, 60, 80, 100, 200], medium: [40, 80, 120, 160, 200, 240, 400], hard: [60, 120, 160, 240, 360, 500] }[df], p = pick(P), b = pick(B); return [`${p}% van ${b} = ?`, b * p / 100]; } },
+  getalpatronen: { n: 'Getalpatronen & Reeksen', d: { easy: 'Reeksen met steeds dezelfde stap (bijv. 3, 6, 9, …)', medium: 'Reeksen met een grotere stap, aftellen of verdubbelen', hard: 'Reeksen waarbij de stap steeds groter wordt, of keer 3' },
+    mk: df => { const q = []; if (df === 'easy') { const s = ri(1, 20), st = ri(1, 5); for (let i = 0; i < 5; i++) q.push(s + st * i); } else if (df === 'medium') { if (Math.random() < .4) { const s = ri(1, 5); for (let i = 0; i < 5; i++) q.push(s * 2 ** i); } else { const st = ri(3, 12), dn = Math.random() < .5, s = dn ? ri(60, 120) : ri(1, 30); for (let i = 0; i < 5; i++) q.push(dn ? s - st * i : s + st * i); } } else if (Math.random() < .5) { const s = ri(1, 4); for (let i = 0; i < 5; i++) q.push(s * 3 ** i); } else { let v = ri(1, 10), st = ri(1, 3); for (let i = 0; i < 5; i++) { q.push(v); v += st; st++; } } return [`${q.slice(0, 4).join(', ')}, ?`, q[4]]; } },
+  vergelijken: { n: 'Vergelijken & Ordenen', d: { easy: 'Welke som is groter? (twee optellingen tot 30)', medium: 'Optellen tegenover vermenigvuldigen', hard: 'Sommen met haakjes en meerdere stappen' },
+    mk: df => { let A, B, va, vb; do { if (df === 'easy') { const a = ri(2, 15), b = ri(2, 15), c = ri(2, 15), d = ri(2, 15); A = `${a} + ${b}`; va = a + b; B = `${c} + ${d}`; vb = c + d; } else if (df === 'medium') { const a = ri(10, 60), b = ri(10, 60), c = ri(3, 9), d = ri(3, 12); A = `${a} + ${b}`; va = a + b; B = `${c} × ${d}`; vb = c * d; } else { const a = ri(2, 9), b = ri(2, 9), c = ri(2, 9), d = ri(2, 9), e = ri(5, 30); A = `(${a} + ${b}) × ${c}`; va = (a + b) * c; B = `${d} × ${e}`; vb = d * e; } } while (va === vb); return [`Welke uitkomst is groter? A: ${A}  of  B: ${B}  (typ a of b)`, va > vb ? 'a' : 'b']; } },
+  breuken: { n: 'Breuken', d: { easy: 'Vereenvoudigen (bijv. 4/8 = 1/2)', medium: 'Optellen met gelijke noemers (bijv. 1/5 + 2/5)', hard: 'Optellen met verschillende noemers (bijv. 1/2 + 1/4)' },
+    mk: df => { if (df === 'easy') { let p, q; do { q = ri(2, 9); p = ri(1, q - 1); } while (gcd(p, q) !== 1); const k = ri(2, 5); return [`Vereenvoudig ${p * k}/${q * k} = ?`, `${p}/${q}`]; }
+      let a, b, d1, d2; if (df === 'medium') { d1 = d2 = ri(3, 12); a = ri(1, d1 - 2); b = ri(1, d1 - 1 - a); } else { [d1, d2] = pick([[2, 4], [3, 6], [2, 6], [4, 8], [5, 10], [3, 9], [2, 8]]); a = 1; b = ri(1, d2 - d2 / d1 - 1); }
+      const n = a * (d2 / d1) + b, g = gcd(n, d2), red = g === d2 ? '1' : `${n / g}/${d2 / g}`; return [`${a}/${d1} + ${b}/${d2} = ?`, g > 1 ? red + '|' + `${n}/${d2}` : `${n}/${d2}`]; } },
+  klokkijken: { n: 'Klokkijken & Tijd', d: { easy: 'Uren omrekenen naar minuten', medium: 'Hoeveel minuten tot het volgende hele uur', hard: 'Hoe laat is het over een aantal minuten? (bijv. 3:45 + 50 min)' },
+    mk: df => { const z = n => String(n).padStart(2, '0'); if (df === 'easy') { const h = ri(1, 4); return [`${h} uur = ? minuten`, h * 60]; } if (df === 'medium') { const h = ri(1, 11), m = pick([5, 10, 15, 20, 25, 35, 40, 45, 50, 55]); return [`Het is ${h}:${z(m)}. Hoeveel minuten tot ${h % 12 + 1}:00?`, 60 - m]; }
+      const h = ri(1, 12), m = pick([0, 5, 10, 15, 20, 30, 35, 40, 45, 50]), add = pick([20, 25, 35, 40, 50, 55, 70, 85]), t = h * 60 + m + add, ans = `${(Math.floor(t / 60) - 1) % 12 + 1}:${z(t % 60)}`; return [`Het is ${h}:${z(m)}. Hoe laat is het over ${add} minuten? (typ bijv. 4:05)`, ans + '|' + ans.replace(':', ',')]; } },
+  geldrekenen: { n: 'Geldrekenen', d: { easy: 'Wisselgeld bij hele en halve euro’s (betaal met €5 of €10)', medium: 'Wisselgeld bij bedragen met centen (betaal met €10 of €20)', hard: 'Twee aankopen optellen en wisselgeld geven (betaal met €20 of €50)' },
+    mk: df => { const e = c => '€' + (c / 100).toFixed(2).replace('.', ','); if (df === 'easy') { const pay = pick([500, 1000]), c = ri(1, pay / 50 - 1) * 50; return [`Je betaalt met ${e(pay)}. Je koopt voor ${e(c)}. Hoeveel wisselgeld? (zonder €)`, dv(pay - c, 2)]; }
+      if (df === 'medium') { const pay = pick([1000, 2000]), c = ri(10, pay / 5 - 1) * 5; return [`Je betaalt met ${e(pay)}. Je koopt voor ${e(c)}. Hoeveel wisselgeld? (zonder €)`, dv(pay - c, 2)]; }
+      const pay = pick([2000, 5000]), c1 = ri(20, 150) * 5, c2 = ri(20, 150) * 5; return [`Boek ${e(c1)} + pen ${e(c2)}. Je betaalt met ${e(pay)}. Hoeveel wisselgeld? (zonder €)`, dv(pay - c1 - c2, 2)]; } },
+  kommagetallen: { n: 'Kommagetallen', d: { easy: 'Optellen met één decimaal (bijv. 0,4 + 0,3)', medium: 'Optellen en aftrekken met één decimaal tot 20', hard: 'Twee decimalen en × 10 of × 100 (bijv. 2,35 + 1,8)' },
+    mk: df => { if (df === 'easy') { const a = ri(1, 9), b = ri(1, 9); return [`${fm(a, 1)} + ${fm(b, 1)} = ?`, dv(a + b, 1)]; }
+      if (df === 'medium') { const a = ri(11, 199), b = ri(11, 199); if (Math.random() < .5) return [`${fm(a, 1)} + ${fm(b, 1)} = ?`, dv(a + b, 1)]; const x = Math.max(a, b), y = Math.min(a, b); return [`${fm(x, 1)} - ${fm(y, 1)} = ?`, dv(x - y, 1)]; }
+      if (Math.random() < .4) { const a = ri(11, 999), m = pick([10, 100]); return [`${fm(a, 2)} × ${m} = ?`, dv(a * m, 2)]; } const a = ri(101, 999), b = ri(11, 99) * 10; return [`${fm(a, 2)} + ${fm(b, 2)} = ?`, dv(a + b, 2)]; } },
+  kwadraten: { n: 'Kwadraten & Wortels (√)', d: { easy: 'Kwadraten van 1 t/m 10 (bijv. 7²)', medium: 'Wortels van kwadraten tot 144 (bijv. √81)', hard: 'Kwadraten t/m 20 en wortels tot 400 (bijv. √289)' },
+    mk: df => { if (df === 'easy') { const n = ri(2, 10); return [`${n}² = ?`, n * n]; } if (df === 'medium') { const n = ri(2, 12); return [`√${n * n} = ?`, n]; } const n = ri(11, 20); return Math.random() < .5 ? [`${n}² = ?`, n * n] : [`√${n * n} = ?`, n]; } },
+  machten: { n: 'Machten & Exponenten', d: { easy: 'Kleine machten (bijv. 2³, 3², 10²)', medium: 'Grotere machten (bijv. 2⁶, 3⁴, 10⁴)', hard: 'Zware machten (bijv. 2¹⁰, 5⁴, 6³)' },
+    mk: df => { const [b, e] = pick({ easy: [[2, 2], [2, 3], [3, 2], [4, 2], [5, 2], [10, 2], [10, 3], [2, 4]], medium: [[2, 5], [2, 6], [2, 7], [3, 3], [3, 4], [10, 4], [4, 3], [5, 3]], hard: [[2, 8], [2, 9], [2, 10], [5, 4], [6, 3], [7, 3], [4, 4], [3, 5]] }[df]); return [`${b}${sup(e)} = ?`, b ** e]; } },
+  metrisch: { n: 'Lengte, Inhoud & Gewicht', d: { easy: 'Hele getallen omrekenen (bijv. 3 m = ? cm)', medium: 'Omrekenen met een komma-antwoord (bijv. 250 cm = ? m)', hard: 'Kommagetallen omrekenen (bijv. 0,75 km = ? m)' },
+    mk: df => { const [big, small, f] = pick([['m', 'cm', 100], ['kg', 'g', 1000], ['L', 'ml', 1000], ['km', 'm', 1000]]); if (df === 'easy') { const n = ri(2, 9); return [`${n} ${big} = ? ${small}`, n * f]; } if (df === 'medium') { const u = ri(11, 59); return [`${u * f / 10} ${small} = ? ${big}`, dv(u, 1)]; } const u = ri(11, 299); return [`${fm(u, 2)} ${big} = ? ${small}`, dv(u * f, 2)]; } }
+};
+const sumKey = t => SUMS[t] ? t : 'optellen', sumDf = d => DIFFN[d] ? d : 'medium';
+const sumLabel = (t, d) => SUMS[sumKey(t)].n + ' · ' + DIFFN[sumDf(d)], sumDesc = (t, d) => SUMS[sumKey(t)].d[sumDf(d)];
+function sumSample(t, d) { const [q, a] = SUMS[sumKey(t)].mk(sumDf(d)); return { q, a: String(a) }; }
+function renderSumPreview(elId, topic, df) {
+  const el = document.getElementById(elId); if (!el) return; const items = [], seen = new Set(); let k = 0;
+  while (items.length < 5 && k++ < 60) { const x = sumSample(topic, df); if (!seen.has(x.q)) { seen.add(x.q); items.push(x); } }
+  el.innerHTML = '<div style="background:#fff;border:2px dashed #fca5a5;border-radius:14px;padding:12px 14px;margin-top:12px"><div style="font-weight:800;color:#7f1d1d">👀 Dit krijgen de leerlingen: ' + sumLabel(topic, df) + '</div><div style="font-size:13px;color:var(--muted);margin:4px 0 8px">' + sumDesc(topic, df) + '</div><div style="display:flex;flex-wrap:wrap;gap:8px">' +
+    items.map(x => '<span style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:5px 10px;font-size:14px;font-weight:700">' + (/= \?$/.test(x.q) ? x.q.replace('?', x.a.split('|')[0]) : x.q + ' → ' + x.a.split('|')[0]) + '</span>').join('') +
+    '</div><button class="btn btn-secondary" type="button" data-more style="width:auto;margin-top:10px;padding:6px 12px;font-size:13px">🔄 Nieuwe voorbeelden</button></div>';
+  el.querySelector('[data-more]').onclick = () => renderSumPreview(elId, topic, df);
+}
+const racePv = () => renderSumPreview('racePreview', document.getElementById('raceSkillSelect').value, document.getElementById('teacherDifficultySelect').value);
+const taskPv = () => renderSumPreview('taskPreview', document.getElementById('teacherSkillSelect').value, document.getElementById('teacherTaskDiff').value);
+['raceSkillSelect', 'teacherDifficultySelect'].forEach(id => document.getElementById(id).addEventListener('change', racePv));
+['teacherSkillSelect', 'teacherTaskDiff'].forEach(id => document.getElementById(id).addEventListener('change', taskPv));
+racePv(); taskPv();
+
+function generateQuestion() {
       const topic = currentStudent.topic || 'optellen';
       const diff = currentStudent.difficulty || 'medium';
-      let mult = diff === 'easy' ? 10 : diff === 'medium' ? 50 : 200;
-      let q = "", a = "";
-
-      if (topic === 'optellen') {
-        let n1 = Math.floor(Math.random() * mult) + 2, n2 = Math.floor(Math.random() * mult) + 2;
-        q = `${n1} + ${n2} = ?`; a = (n1 + n2).toString();
-      } else if (topic === 'aftrekken') {
-        let n1 = Math.floor(Math.random() * mult) + 5, n2 = Math.floor(Math.random() * n1) + 1;
-        q = `${n1} - ${n2} = ?`; a = (n1 - n2).toString();
-      } else if (topic === 'tafels') {
-        let t1 = Math.floor(Math.random() * 10) + 1, t2 = Math.floor(Math.random() * 10) + 1;
-        q = `${t1} × ${t2} = ?`; a = (t1 * t2).toString();
-      } else if (topic === 'delen') {
-        let t2 = Math.floor(Math.random() * 10) + 2, m = Math.floor(Math.random() * 10) + 1;
-        q = `${t2 * m} : ${t2} = ?`; a = m.toString();
-      } else {
-        let n1 = Math.floor(Math.random() * mult) + 2, n2 = Math.floor(Math.random() * mult) + 2;
-        q = `${n1} + ${n2} = ?`; a = (n1 + n2).toString();
-      }
-
-      currentMathProblem = { question: q, answer: a.trim(), topic: topic };
+      const sm = sumSample(topic, diff); let q = sm.q, a = sm.a;
+currentMathProblem = { question: q, answer: a.trim(), topic: topic };
       document.getElementById('mathExpression').textContent = q;
-      document.getElementById('currentTopicLabel').textContent = activeStudentMode === 'warmup' ? `Warming-up (Oefenmodus)` : `Onderwerp: ${topic.toUpperCase()} (${diff})`;
+      document.getElementById('currentTopicLabel').textContent = activeStudentMode === 'warmup' ? `Warming-up (Oefenmodus)` : `Onderwerp: ${sumLabel(topic, diff)}`;
       document.getElementById('miniScoreVal').textContent = currentStudent.score;
       
       const answerField = document.getElementById('studentAnswer');
@@ -1823,7 +1890,7 @@
       isSubmitting = true;
       answerField.disabled = true;
       
-      const isCorrect = val === currentMathProblem.answer;
+      const isCorrect = currentMathProblem.answer.toLowerCase().split('|').includes(val.toLowerCase());
 
       if (activeStudentMode === 'warmup') {
         if (isCorrect) {
@@ -1831,7 +1898,7 @@
           feedback.textContent = "Goed gedaan!";
         } else {
           feedback.style.color = "#ef4444";
-          feedback.textContent = `Fout! Het juiste antwoord is: ${currentMathProblem.answer}`;
+          feedback.textContent = `Fout! Het juiste antwoord is: ${currentMathProblem.answer.split('|')[0]}`;
         }
       } else {
         currentStudent.totalCount++; currentStudent.completedCount++;
@@ -1846,7 +1913,7 @@
         } else {
           currentStudent.score -= 10;
           feedback.style.color = "#ef4444";
-          feedback.textContent = `Fout! -10 punten (Juist: ${currentMathProblem.answer})`;
+          feedback.textContent = `Fout! -10 punten (Juist: ${currentMathProblem.answer.split('|')[0]})`;
         }
 
         document.getElementById('miniScoreVal').textContent = currentStudent.score;
@@ -2132,7 +2199,7 @@ async function createWaitingGameSession(raceCode) {
           let targetText = d.targetType === 'student' ? `Kind: ${d.targetStudent}` : `Hele Klas (${d.classCode})`;
           listEl.innerHTML += `
             <div class="class-item">
-              <span>Taak: ${d.skill.toUpperCase()} (${d.amount} sommen) — <small style="color: var(--muted);">${targetText}</small></span>
+              <span>Taak: ${sumLabel(d.skill, d.difficulty)} (${d.amount} sommen) — <small style="color: var(--muted);">${targetText}</small></span>
               <button class="btn btn-danger delete-task-btn" data-id="${docSnap.id}" type="button" style="width: auto; padding: 4px 10px; font-size: 12px;">Verwijderen</button>
             </div>
           `;
@@ -2169,7 +2236,7 @@ async function createWaitingGameSession(raceCode) {
 
       try {
         await addDoc(collection(db, "assignedTasks"), {
-          targetType: targetType, classCode: classCode, targetStudent: targetStudent || '', skill: skill, amount: amount, createdAt: new Date().toISOString()
+          targetType: targetType, classCode: classCode, targetStudent: targetStudent || '', skill: skill, difficulty: document.getElementById('teacherTaskDiff').value, amount: amount, createdAt: new Date().toISOString()
         });
         statusEl.style.color = "var(--success)";
         statusEl.textContent = "Taak succesvol toegewezen!";
@@ -2337,6 +2404,7 @@ async function createWaitingGameSession(raceCode) {
 
     function startTeacherRound(raceCode, startTime) {
       document.getElementById('teacherRoundStatusTitle').textContent = `Ronde ${currentRaceRound} Bezig`;
+{ const t = document.getElementById('raceSkillSelect').value, d = document.getElementById('teacherDifficultySelect').value; document.getElementById('teacherSumLabel').textContent = '🧮 Sommen: ' + sumLabel(t, d) + ' — ' + sumDesc(t, d); }
       document.getElementById('nextRoundBtn').style.display = 'none';
       document.getElementById('teacherResultsContainer').style.display = 'none';
       document.getElementById('teacherActivePlayingMsg').style.display = 'flex';
